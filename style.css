@@ -1,0 +1,44 @@
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.loading-spinner { animation: spin 1s linear infinite; }
+
+.screen {
+  display: none;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  animation: slideUp 0.4s ease-out;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar { width: 0px; background: transparent; }
+
+/* Safe area for notched phones */
+body {
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Slide buttons */
+button:active {
+  transform: scale(0.96);
+}
+
+#exam-options button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.option-selected {
+  border-color: #4f46e5 !important;
+  background-color: #eef2ff !important;
+  color: #4338ca !important;
+}
